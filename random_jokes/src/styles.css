@@ -1,0 +1,147 @@
+:root {
+  --bg: #0b1220;
+  --surface: #111827;
+  --card: #0f172a;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text: #e5eefb;
+  --muted: #9aa7bd;
+  --accent: #7dd3fc;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(125, 211, 252, 0.12), transparent 35%),
+    linear-gradient(180deg, #08111f 0%, #0b1220 100%);
+  color: var(--text);
+}
+
+.jokes-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 18px;
+}
+
+.jokes-shell {
+  width: min(960px, 100%);
+}
+
+.jokes-header {
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.jokes-header h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.05;
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.state {
+  margin: 18px 0;
+  font-size: 14px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: #fda4af;
+}
+
+.jokes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.joke-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 18px;
+  min-height: 180px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.joke-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(125, 211, 252, 0.3);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+}
+
+.joke-badge {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(125, 211, 252, 0.12);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.joke-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.joke-footer {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.joke-label {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+@media (max-width: 560px) {
+  .jokes-page {
+    padding: 20px 14px;
+  }
+
+  .joke-card {
+    min-height: 160px;
+    padding: 16px;
+  }
+}
